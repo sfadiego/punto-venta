@@ -99,11 +99,12 @@ class DashboardService
                 Carbon::today()->addDays(self::EXPIRING_SOON_DAYS),
             ])
             ->orderBy(BusinessConfigModel::SUBSCRIPTION_EXPIRES_AT)
-            ->get(['id', 'business_name', 'slug', 'subscription_plan', 'subscription_amount', 'subscription_expires_at'])
+            ->get(['id', 'business_name', 'slug', 'whatsapp', 'subscription_plan', 'subscription_amount', 'subscription_expires_at'])
             ->map(fn (BusinessConfigModel $tenant) => [
                 'id' => $tenant->id,
                 'business_name' => $tenant->business_name,
                 'slug' => $tenant->slug,
+                'whatsapp' => $tenant->whatsapp,
                 'subscription_plan' => $tenant->subscription_plan,
                 'subscription_amount' => $tenant->subscription_amount,
                 'subscription_expires_at' => $tenant->subscription_expires_at?->toDateString(),

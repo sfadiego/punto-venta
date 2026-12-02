@@ -1,3 +1,4 @@
+import { SubscriptionPlanEnum } from "@/enums/SubscriptionPlanEnum";
 import { IHourlyActivityPoint } from "@/models/ITenantActivity";
 
 export interface IDashboardTenantCounts {
@@ -25,7 +26,8 @@ export interface IDashboardExpiringSubscription {
     id: number;
     business_name: string;
     slug: string;
-    subscription_plan: string | null;
+    whatsapp: string | null;
+    subscription_plan: SubscriptionPlanEnum | null;
     subscription_amount: number | null;
     subscription_expires_at: string | null;
     days_remaining: number | null;

@@ -5,6 +5,7 @@ import { ApiRoutes } from "@/enums/ApiRoutesEnum";
 import { AdminRoutes } from "@/enums/RoutesEnum";
 import { SubscriptionStatusEnum } from "@/enums/SubscriptionStatusEnum";
 import { SubscriptionPlanEnum, PLAN_LABELS } from "@/enums/SubscriptionPlanEnum";
+import { SUBSCRIPTION_WARN_DAYS } from "@/utils/subscriptionRenewal";
 
 interface SubscriptionStatusResponse {
     status: SubscriptionStatusEnum;
@@ -37,7 +38,7 @@ export const SubscriptionInfoSection = () => {
         data.status === SubscriptionStatusEnum.Expired ||
         (data.status === SubscriptionStatusEnum.Active &&
             data.days_remaining !== null &&
-            data.days_remaining <= 7);
+            data.days_remaining <= SUBSCRIPTION_WARN_DAYS);
 
     return (
         <div className="bg-white rounded-2xl border border-stone-100 shadow-sm p-5 space-y-4">

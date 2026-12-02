@@ -1,12 +1,12 @@
 import { SelectStatusKindFilter } from "@/components/SuperAdmin/SelectStatusKindFilter";
 import { SubscriptionStatusEnum } from "@/enums/SubscriptionStatusEnum";
 import { TenantDemoFilterEnum } from "@/enums/TenantDemoFilterEnum";
+import { SubscriptionDueFilterEnum, SubscriptionListFilter } from "@/enums/SubscriptionDueFilterEnum";
 
-type SubscriptionStatusFilter = SubscriptionStatusEnum | "";
-
-const STATUS_FILTERS: { label: string; value: SubscriptionStatusFilter }[] = [
+const STATUS_FILTERS: { label: string; value: SubscriptionListFilter }[] = [
     { label: "Todos",             value: "" },
     { label: "Activos",           value: SubscriptionStatusEnum.Active },
+    { label: "Por vencer",        value: SubscriptionDueFilterEnum.DueSoon },
     { label: "Vencidos",          value: SubscriptionStatusEnum.Expired },
     { label: "Período de gracia", value: SubscriptionStatusEnum.Grace },
 ];
@@ -17,9 +17,9 @@ const KIND_FILTERS: { label: string; value: TenantDemoFilterEnum }[] = [
 ];
 
 interface SelectSubscriptionFilterProps {
-    statusFilter: SubscriptionStatusFilter;
+    statusFilter: SubscriptionListFilter;
     demoFilter: TenantDemoFilterEnum;
-    onStatusFilterChange: (value: SubscriptionStatusFilter) => void;
+    onStatusFilterChange: (value: SubscriptionListFilter) => void;
     onDemoFilterChange: (value: TenantDemoFilterEnum) => void;
     className?: string;
 }

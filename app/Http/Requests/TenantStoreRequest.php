@@ -23,6 +23,7 @@ class TenantStoreRequest extends FormRequest
         return [
             BusinessConfigModel::SLUG => 'required|string|alpha_dash|unique:business_config,slug',
             BusinessConfigModel::BUSINESS_NAME => 'required|string|max:100',
+            BusinessConfigModel::WHATSAPP => 'nullable|string|max:30',
             BusinessConfigModel::PRIMARY_COLOR => 'required|string|max:20',
             BusinessConfigModel::SIDEBAR_COLOR => 'required|string|max:20',
             BusinessConfigModel::FONT_COLOR => 'required|string|max:20',

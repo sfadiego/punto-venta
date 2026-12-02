@@ -153,6 +153,23 @@ class DashboardTest extends TestCase
         $this->assertTrue($ids->contains($tenant->id));
     }
 
+    public function test_vencimientos_incluyen_whatsapp_para_el_recordatorio(): void
+    {
+        $tenant = BusinessConfigModel::create([
+            BusinessConfigModel::SLUG => 'por-vencer-'.uniqid(),
+            BusinessConfigModel::ACTIVO => true,
+            BusinessConfigModel::BUSINESS_NAME => 'Negocio Por Vencer',
+            BusinessConfigModel::WHATSAPP => '3121112233',
+            BusinessConfigModel::SUBSCRIPTION_EXPIRES_AT => Carbon::today()->addDays(2),
+        ]);
+
+        $response = $this->getJson('/api/super-admin/dashboard', $this->superAdminHeaders())
+            ->assertStatus(200);
+
+        $row = collect($response->json('data.expiring_subscriptions'))->firstWhere('id', $tenant->id);
+        $this->assertSame('3121112233', $row['whatsapp']);
+    }
+
     public function test_cuenta_tenants_de_pruebas_aparte_de_los_activos(): void
     {
         $before = $this->getJson('/api/super-admin/dashboard', $this->superAdminHeaders())->json('data.tenants');
