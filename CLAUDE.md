@@ -191,6 +191,8 @@ routes/
 
 ## Reglas del proyecto
 
+> Los principios no negociables están en [docs/constitution.md](docs/constitution.md); ante un conflicto, prevalecen.
+
 ### Estructura
 - Cada página vive en `pages/<Feature>/<FeaturePage>.tsx` con lazy loading en `admin.routes.tsx`.
 - Componentes reutilizables de la página van en subcarpeta `partials/` dentro de la página, o en `components/` si son globales.
