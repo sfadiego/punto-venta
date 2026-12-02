@@ -11,12 +11,14 @@ import { logUnexpectedError } from "@/plugins/logger.plugin";
 import { getUserFacingErrorMessage } from "@/utils/axiosError";
 import { buildAdminEmail } from "@/utils/adminEmail";
 import { localDateString } from "@/utils/dateUtils";
+import { CONTACT_PHONE_REGEX } from "@/utils/phoneUtils";
 
 export interface TenantFormValues {
     slug: string;
     is_demo: boolean;
     is_test: boolean;
     business_name: string;
+    whatsapp: string;
     primary_color: string;
     sidebar_color: string;
     font_color: string;
@@ -55,6 +57,7 @@ const COLOR_DEFAULTS = {
 const baseSchema = {
     slug:          Yup.string().required("Requerido").matches(/^[a-z0-9-]+$/, "Solo letras, números y guiones").max(255, "Máximo 255 caracteres"),
     business_name: Yup.string().required("Requerido").max(100, "Máximo 100 caracteres"),
+    whatsapp:      Yup.string().max(30, "Máximo 30 caracteres").matches(CONTACT_PHONE_REGEX, { message: "Número inválido (ej: +52 312 000 0000)", excludeEmptyString: true }),
     primary_color: Yup.string().required("Requerido"),
     sidebar_color: Yup.string().required("Requerido"),
     font_color:    Yup.string().required("Requerido"),
@@ -103,6 +106,7 @@ export const useTenantForm = (tenantId?: number) => {
             is_demo:          tenant?.is_demo ?? false,
             is_test:          tenant?.is_test ?? false,
             business_name:    tenant?.business_name ?? "",
+            whatsapp:         tenant?.whatsapp ?? "",
             primary_color:    tenant?.primary_color ?? COLOR_DEFAULTS.primary_color,
             sidebar_color:    tenant?.sidebar_color ?? COLOR_DEFAULTS.sidebar_color,
             font_color:       tenant?.font_color ?? COLOR_DEFAULTS.font_color,

@@ -92,6 +92,8 @@ class SubscriptionController extends Controller
             'subscription_expires_at' => $tenant->subscription_expires_at?->toDateString(),
             'subscription_status' => $tenant->subscription_status,
             'days_remaining' => $tenant->days_remaining,
+            'whatsapp' => $tenant->whatsapp,
+            'subscription_amount' => $tenant->subscription_amount,
         ];
     }
 

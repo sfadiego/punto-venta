@@ -568,6 +568,38 @@ class TenantManagementTest extends TestCase
         ], $overrides);
     }
 
+    public function test_crea_tenant_con_whatsapp(): void
+    {
+        $payload = $this->tenantPayload([BusinessConfigModel::WHATSAPP => '+52 312 111 2233']);
+
+        $this->postJson('/api/super-admin/tenant', $payload, $this->superAdminHeaders())
+            ->assertStatus(200);
+
+        $this->assertDatabaseHas('business_config', [
+            BusinessConfigModel::SLUG => $payload['slug'],
+            BusinessConfigModel::WHATSAPP => '+52 312 111 2233',
+        ]);
+    }
+
+    public function test_actualiza_whatsapp_del_tenant_y_lo_conserva_si_no_se_envia(): void
+    {
+        $payload = $this->tenantPayload();
+        $id = $this->postJson('/api/super-admin/tenant', $payload, $this->superAdminHeaders())->json('data.id');
+
+        $this->putJson("/api/super-admin/tenant/{$id}", [...$payload, BusinessConfigModel::WHATSAPP => '3121112233'], $this->superAdminHeaders())
+            ->assertStatus(200);
+        $this->putJson("/api/super-admin/tenant/{$id}", $payload, $this->superAdminHeaders())
+            ->assertStatus(200);
+
+        $this->assertSame('3121112233', BusinessConfigModel::find($id)->whatsapp);
+    }
+
+    public function test_no_crea_tenant_con_whatsapp_demasiado_largo(): void
+    {
+        $this->postJson('/api/super-admin/tenant', $this->tenantPayload([BusinessConfigModel::WHATSAPP => str_repeat('1', 31)]), $this->superAdminHeaders())
+            ->assertStatus(400);
+    }
+
     public function test_crea_tenant_de_pruebas_sin_suscripcion(): void
     {
         $response = $this->postJson('/api/super-admin/tenant', $this->tenantPayload([

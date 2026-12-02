@@ -37,6 +37,9 @@ export const sanitizePhoneInput = (value: string): string => {
     return sanitized.length <= PHONE_MAX_LENGTH ? sanitized : sanitized.slice(0, PHONE_MAX_LENGTH);
 };
 
+/** Formato libre de los teléfonos de contacto del negocio (admite espacios, guiones y paréntesis). */
+export const CONTACT_PHONE_REGEX = /^[+\d][\d\s().-]{3,29}$/;
+
 /** Strips non-digits and returns the last 10 digits for comparison.
  *  "523121166870" and "3121166870" normalize to the same value. */
 export const normalizePhone = (phone: string): string =>

@@ -9,6 +9,7 @@ export interface ITenant {
     is_demo: boolean;
     is_test: boolean;
     business_name: string;
+    whatsapp: string | null;
     primary_color: string;
     sidebar_color: string;
     font_color: string;
@@ -48,6 +49,7 @@ export interface ICreateTenantPayload {
     is_demo?: boolean;
     is_test?: boolean;
     business_name: string;
+    whatsapp?: string;
     primary_color: string;
     sidebar_color: string;
     font_color: string;
@@ -71,6 +73,7 @@ export interface IUpdateTenantPayload {
     is_demo?: boolean;
     is_test?: boolean;
     business_name: string;
+    whatsapp?: string;
     primary_color: string;
     sidebar_color: string;
     font_color: string;

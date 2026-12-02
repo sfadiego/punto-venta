@@ -1,3 +1,5 @@
+import { SubscriptionReminderButton } from "@/components/SuperAdmin/Subscriptions/SubscriptionReminderButton";
+import { PLAN_LABELS } from "@/enums/SubscriptionPlanEnum";
 import { IDashboardExpiringSubscription } from "@/models/IDashboard";
 import { formatCurrencyTrimmed } from "@/utils/formatCurrency";
 
@@ -35,13 +37,16 @@ export const ExpiringSubscriptionsCard = ({ subscriptions }: ExpiringSubscriptio
                         <div className="min-w-0">
                             <p className="text-sm font-medium text-slate-800 truncate">{sub.business_name}</p>
                             <p className="text-xs text-slate-400">
-                                {sub.subscription_plan ?? "Sin plan"}
+                                {sub.subscription_plan ? PLAN_LABELS[sub.subscription_plan] : "Sin plan"}
                                 {sub.subscription_amount ? ` · ${formatCurrencyTrimmed(sub.subscription_amount)}` : ""}
                             </p>
                         </div>
-                        <span className={`text-xs font-semibold px-2.5 py-1 rounded-full shrink-0 ${badgeColor(sub.days_remaining)}`}>
-                            {badgeLabel(sub.days_remaining)}
-                        </span>
+                        <div className="flex items-center gap-2 shrink-0">
+                            <span className={`text-xs font-semibold px-2.5 py-1 rounded-full ${badgeColor(sub.days_remaining)}`}>
+                                {badgeLabel(sub.days_remaining)}
+                            </span>
+                            <SubscriptionReminderButton tenant={sub} />
+                        </div>
                     </div>
                 ))}
             </div>

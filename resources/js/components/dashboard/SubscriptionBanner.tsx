@@ -5,6 +5,7 @@ import { ApiRoutes } from "@/enums/ApiRoutesEnum";
 import { AdminRoutes } from "@/enums/RoutesEnum";
 import { SubscriptionStatusEnum } from "@/enums/SubscriptionStatusEnum";
 import { SubscriptionPlanEnum } from "@/enums/SubscriptionPlanEnum";
+import { SUBSCRIPTION_WARN_DAYS } from "@/utils/subscriptionRenewal";
 
 interface SubscriptionStatusResponse {
     status: SubscriptionStatusEnum;
@@ -20,8 +21,6 @@ interface BannerConfig {
     message: string;
     shortMessage: string;
 }
-
-const WARN_DAYS = 7;
 
 const STATUS_BANNER: Partial<Record<SubscriptionStatusEnum, BannerConfig>> = {
     [SubscriptionStatusEnum.Expired]: {
@@ -45,7 +44,7 @@ const STATUS_BANNER: Partial<Record<SubscriptionStatusEnum, BannerConfig>> = {
 };
 
 const getActiveBannerConfig = (days: number | null): BannerConfig | null => {
-    if (days === null || days > WARN_DAYS) return null;
+    if (days === null || days > SUBSCRIPTION_WARN_DAYS) return null;
     return {
         icon:    <Clock size={15} />,
         color:   "bg-amber-50 border-amber-200 text-amber-700 hover:bg-amber-100",

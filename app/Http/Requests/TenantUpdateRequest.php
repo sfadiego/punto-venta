@@ -28,6 +28,7 @@ class TenantUpdateRequest extends FormRequest
             BusinessConfigModel::IS_DEMO => 'boolean',
             BusinessConfigModel::IS_TEST => 'boolean',
             BusinessConfigModel::BUSINESS_NAME => 'required|string|max:100',
+            BusinessConfigModel::WHATSAPP => 'nullable|string|max:30',
             BusinessConfigModel::PRIMARY_COLOR => 'required|string|max:20',
             BusinessConfigModel::SIDEBAR_COLOR => 'required|string|max:20',
             BusinessConfigModel::FONT_COLOR => 'required|string|max:20',

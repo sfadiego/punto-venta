@@ -4,6 +4,9 @@ import { Building2, CreditCard, Clock, CheckCircle, XCircle, MinusCircle, Receip
 import { ITenantWithSubscription } from "@/models/ISubscription";
 import { SubscriptionStatusEnum } from "@/enums/SubscriptionStatusEnum";
 import { PLAN_LABELS } from "@/enums/SubscriptionPlanEnum";
+import { SUBSCRIPTION_WARN_DAYS } from "@/utils/subscriptionRenewal";
+import { formatDateShort } from "@/utils/dateUtils";
+import { SubscriptionReminderButton } from "./SubscriptionReminderButton";
 
 const STATUS_CONFIG: Record<SubscriptionStatusEnum, { label: string; color: string; icon: React.ReactNode }> = {
     [SubscriptionStatusEnum.Active]:  { label: "Activo",          color: "bg-emerald-100 text-emerald-700", icon: <CheckCircle size={13} /> },
@@ -13,7 +16,7 @@ const STATUS_CONFIG: Record<SubscriptionStatusEnum, { label: string; color: stri
 };
 
 const getExpirationColor = (daysRemaining: number): string => {
-    if (daysRemaining > 7) return "text-slate-400";
+    if (daysRemaining > SUBSCRIPTION_WARN_DAYS) return "text-slate-400";
     if (daysRemaining >= 0) return "text-amber-600";
     return "text-red-500";
 };
@@ -84,7 +87,7 @@ export const SubscriptionTable = ({ records, isFetching, onRegisterPayment, onVi
                 return (
                     <div>
                         <p className="text-sm text-slate-700">
-                            {new Date(row.subscription_expires_at).toLocaleDateString("es-MX", { day: "2-digit", month: "short", year: "numeric" })}
+                            {formatDateShort(row.subscription_expires_at)}
                         </p>
                         <p className={`text-xs ${color}`}>{label}</p>
                     </div>
@@ -96,6 +99,7 @@ export const SubscriptionTable = ({ records, isFetching, onRegisterPayment, onVi
             title: "",
             render: (row) => (
                 <div className="flex items-center gap-1">
+                    <SubscriptionReminderButton tenant={row} />
                     <button
                         onClick={() => onRegisterPayment(row)}
                         className="flex items-center gap-1.5 text-xs font-medium text-indigo-600 hover:text-indigo-800 px-2.5 py-1.5 rounded-lg hover:bg-indigo-50 transition-colors whitespace-nowrap"

@@ -4,15 +4,17 @@ import { TenantDemoFilterEnum } from "@/enums/TenantDemoFilterEnum";
 import { filterToFlags } from "@/utils/tenantFilters";
 import { ITenantWithSubscription } from "@/models/ISubscription";
 import { useListSubscriptions } from "@/services/useSubscriptionService";
+import { SubscriptionDueFilterEnum, SubscriptionListFilter } from "@/enums/SubscriptionDueFilterEnum";
+import { isSubscriptionDueSoon } from "@/utils/subscriptionRenewal";
 
 export const useSubscriptionsPage = () => {
-    const [statusFilter, setStatusFilter] = useState<SubscriptionStatusEnum | "">("");
+    const [statusFilter, setStatusFilter] = useState<SubscriptionListFilter>("");
     const [demoFilter, setDemoFilter] = useState<TenantDemoFilterEnum>(TenantDemoFilterEnum.All);
     const [selectedTenant, setSelectedTenant] = useState<ITenantWithSubscription | null>(null);
     const [historyTenant, setHistoryTenant] = useState<ITenantWithSubscription | null>(null);
 
     const { data = [], isLoading, isFetching } = useListSubscriptions(
-        statusFilter ? (statusFilter as SubscriptionStatusEnum) : undefined,
+        statusFilter && statusFilter !== SubscriptionDueFilterEnum.DueSoon ? statusFilter : undefined,
         filterToFlags(demoFilter).isDemo,
     );
 
@@ -21,7 +23,9 @@ export const useSubscriptionsPage = () => {
     const { data: realTenants = [] } = useListSubscriptions(undefined, false);
 
     const filtered = statusFilter
-        ? data.filter((t) => t.subscription_status === statusFilter)
+        ? data.filter((t) => statusFilter === SubscriptionDueFilterEnum.DueSoon
+            ? isSubscriptionDueSoon(t)
+            : t.subscription_status === statusFilter)
         : data;
 
     const openModal  = (tenant: ITenantWithSubscription) => setSelectedTenant(tenant);

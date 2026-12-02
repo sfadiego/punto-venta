@@ -20,6 +20,10 @@ export const TenantBusinessSection = ({ formik }: TenantBusinessSectionProps) =>
             El cliente accederá desde: <span className="font-mono">/{formik.values.slug || "slug"}/auth</span>
         </p>
         <SelectBusinessType name="tipo_negocio" formik={formik} />
+        <Input name="whatsapp" label="WhatsApp" placeholder="+52 312 000 0000" maxLength={30} formik={formik} />
+        <p className="text-xs text-slate-400">
+            Aquí se envía el recordatorio de pago. Es el mismo número de contacto que el negocio edita en su configuración.
+        </p>
 
         <TenantFlagToggle
             icon={<FlaskConical size={17} className="text-slate-500" />}

@@ -39,6 +39,7 @@ class TenantManagementController extends Controller
             BusinessConfigModel::IS_DEMO => (bool) ($param->is_demo ?? false),
             BusinessConfigModel::IS_TEST => (bool) ($param->is_test ?? false),
             BusinessConfigModel::BUSINESS_NAME => $param->business_name,
+            BusinessConfigModel::WHATSAPP => $param->whatsapp,
             BusinessConfigModel::PRIMARY_COLOR => $param->primary_color,
             BusinessConfigModel::SIDEBAR_COLOR => $param->sidebar_color,
             BusinessConfigModel::FONT_COLOR => $param->font_color,
@@ -118,6 +119,7 @@ class TenantManagementController extends Controller
             BusinessConfigModel::CUSTOMERS_ENABLED => (bool) $param->customers_enabled,
             BusinessConfigModel::MAX_USERS => $param->max_users !== null ? (int) $param->max_users : $tenant->max_users,
             BusinessConfigModel::SUBSCRIPTION_AMOUNT => $param->has('subscription_amount') ? $param->subscription_amount : $tenant->subscription_amount,
+            BusinessConfigModel::WHATSAPP => $param->has(BusinessConfigModel::WHATSAPP) ? $param->whatsapp : $tenant->whatsapp,
         ]);
 
         // Un cliente real nunca queda sin suscripción: al dejar de ser de pruebas se registra la inicial

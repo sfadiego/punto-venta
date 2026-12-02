@@ -104,6 +104,26 @@ class SubscriptionTest extends TestCase
         $this->assertFalse(collect($response->json('data'))->pluck('id')->contains($test->id));
     }
 
+    public function test_lista_incluye_datos_para_recordatorio_de_pago(): void
+    {
+        $tenant = BusinessConfigModel::create([
+            BusinessConfigModel::SLUG => 'recordatorio-'.uniqid(),
+            BusinessConfigModel::ACTIVO => true,
+            BusinessConfigModel::IS_DEMO => false,
+            BusinessConfigModel::BUSINESS_NAME => 'Negocio Recordatorio',
+            BusinessConfigModel::WHATSAPP => '+52 312 111 2233',
+            BusinessConfigModel::SUBSCRIPTION_AMOUNT => 350.50,
+        ]);
+
+        $response = $this->getJson('/api/super-admin/subscription', $this->superAdminHeaders())
+            ->assertStatus(200);
+
+        $row = collect($response->json('data'))->firstWhere('id', $tenant->id);
+
+        $this->assertSame('+52 312 111 2233', $row['whatsapp']);
+        $this->assertSame(350.50, $row['subscription_amount']);
+    }
+
     public function test_sin_autenticacion_no_accede(): void
     {
         $this->getJson('/api/super-admin/subscription')->assertStatus(401);

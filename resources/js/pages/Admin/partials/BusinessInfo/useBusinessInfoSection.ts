@@ -5,20 +5,20 @@ import { IBusinessConfig } from "@/models/IBusinessConfig";
 import { useUpdateBusinessConfig } from "@/services/useBusinessConfigService";
 import { logUnexpectedError } from "@/plugins/logger.plugin";
 import { getUserFacingErrorMessage } from "@/utils/axiosError";
+import { CONTACT_PHONE_REGEX } from "@/utils/phoneUtils";
 
-const phoneRegex = /^[+\d][\d\s().-]{3,29}$/;
 const handleOrUrlRegex = /^(@[\w.-]+|https?:\/\/.+)$/;
 
 const schema = Yup.object({
     phone: Yup.string().nullable().max(30).test(
         "phone",
         "Teléfono inválido (ej: +52 312 000 0000)",
-        (val) => !val || phoneRegex.test(val),
+        (val) => !val || CONTACT_PHONE_REGEX.test(val),
     ),
     whatsapp: Yup.string().nullable().max(30).test(
         "whatsapp",
         "Número inválido (ej: +52 312 000 0000)",
-        (val) => !val || phoneRegex.test(val),
+        (val) => !val || CONTACT_PHONE_REGEX.test(val),
     ),
     facebook: Yup.string().nullable().max(100),
     instagram: Yup.string().nullable().max(100),

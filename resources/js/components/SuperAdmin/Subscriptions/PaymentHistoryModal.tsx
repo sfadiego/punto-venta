@@ -4,6 +4,7 @@ import { ITenantWithSubscription } from "@/models/ISubscription";
 import { PLAN_LABELS } from "@/enums/SubscriptionPlanEnum";
 import { formatCurrency } from "@/utils/formatCurrency";
 import { usePaymentHistoryModal } from "./usePaymentHistoryModal";
+import { formatDateShort } from "@/utils/dateUtils";
 
 interface PaymentHistoryModalProps {
     tenant: ITenantWithSubscription | null;
@@ -62,7 +63,7 @@ export const PaymentHistoryModal = ({ tenant, onClose }: PaymentHistoryModalProp
                                         <span className="text-xs text-slate-400">
                                             {r.is_lifetime
                                                 ? "Vigencia indefinida"
-                                                : `Vence ${new Date(r.expires_at!).toLocaleDateString("es-MX", { day: "2-digit", month: "short", year: "numeric" })}`}
+                                                : `Vence ${formatDateShort(r.expires_at)}`}
                                         </span>
                                     </div>
                                     {r.notes && (

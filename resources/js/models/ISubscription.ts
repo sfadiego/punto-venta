@@ -54,4 +54,12 @@ export interface ITenantWithSubscription {
     subscription_expires_at: string | null;
     subscription_status: SubscriptionStatusEnum;
     days_remaining: number | null;
+    whatsapp: string | null;
+    subscription_amount: number | null;
 }
+
+/** Datos mínimos para el recordatorio de pago: los comparten el listado y el widget del Dashboard. */
+export type ISubscriptionReminderTarget = Pick<
+    ITenantWithSubscription,
+    "business_name" | "whatsapp" | "subscription_plan" | "subscription_expires_at" | "subscription_amount" | "days_remaining"
+>;
