@@ -124,6 +124,17 @@ class OrderModel extends Model
     }
 
     /**
+     * Órdenes que siguen contando como venta: las de total cero, o aquellas cuyo importe no se reembolsó
+     * por completo. Es la regla única de "venta" para el ticket promedio y el análisis por día de la semana.
+     */
+    public function scopeNotFullyRefunded(Builder $query): Builder
+    {
+        $total = DB::getQueryGrammar()->wrap(self::TOTAL);
+
+        return $query->whereRaw("({$total} <= 0 OR ".self::refundedAmountSql()." < {$total})");
+    }
+
+    /**
      * SQL del total reembolsado de una orden, para usar dentro de consultas crudas (whereRaw/selectRaw)
      * donde una relación no sirve. `$orderRef` es cómo se llama la orden en esa consulta (tabla o alias).
      */
@@ -255,11 +266,7 @@ class OrderModel extends Model
         // completo ya no cuenta como venta (ni baja el ticket promedio).
         $totalReturns = (float) round(OrderReturnModel::whereIn(OrderReturnModel::ORDER_ID, (clone $query)->select('id'))->sum(OrderReturnModel::REFUND_AMOUNT), 2);
         $totalRevenue = (float) round($query->sum(self::TOTAL) - $totalReturns, 2);
-        $fullyReturned = (clone $query)
-            ->where(self::TOTAL, '>', 0)
-            ->whereRaw(self::refundedAmountSql().' >= '.DB::getQueryGrammar()->wrap(self::TOTAL))
-            ->count();
-        $ordersCount = (clone $query)->count() - $fullyReturned;
+        $ordersCount = (clone $query)->notFullyRefunded()->count();
 
         return [
             'total_revenue' => $totalRevenue,

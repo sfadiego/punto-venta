@@ -12,6 +12,7 @@ use App\Http\Controllers\SuperAdmin\TenantBranchController;
 use App\Http\Controllers\SuperAdmin\TenantFeatureSpotlightController;
 use App\Http\Controllers\SuperAdmin\TenantManagementController;
 use App\Http\Controllers\SuperAdmin\TenantRolePermissionController;
+use App\Http\Controllers\SuperAdmin\TenantSalesAnalysisController;
 use App\Http\Controllers\SuperAdmin\TenantUserController;
 use App\Http\Middleware\SuperAdminMiddleware;
 use Illuminate\Support\Facades\Route;
@@ -60,6 +61,7 @@ Route::prefix('super-admin')->group(function () {
                 Route::delete('', 'delete');
                 Route::delete('demo-data', 'clearDemoData');
                 Route::get('activity', 'activity');
+                Route::get('sales-by-weekday', [TenantSalesAnalysisController::class, 'show']);
 
                 Route::prefix('feature-spotlights')->controller(TenantFeatureSpotlightController::class)->group(function () {
                     Route::get('', 'index');

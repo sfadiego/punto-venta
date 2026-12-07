@@ -24,6 +24,8 @@ interface SelectProps<T> {
     disabled?: boolean;
     className?: string;
     selectStyle?: SelectStyleTypes;
+    /** Nombre accesible cuando el selector va sin etiqueta visible. */
+    ariaLabel?: string;
 }
 
 export const Select = <T,>({
@@ -37,6 +39,7 @@ export const Select = <T,>({
     disabled = false,
     className = "",
     selectStyle = "default",
+    ariaLabel,
 }: SelectProps<T>) => {
     const touched  = Boolean(formik?.touched[name as keyof T]);
     const hasError = Boolean(formik?.errors[name as keyof T]);
@@ -63,6 +66,7 @@ export const Select = <T,>({
             )}
             <select
                 id={name}
+                aria-label={ariaLabel}
                 disabled={disabled}
                 {...fieldProps}
                 className={`w-full px-4 py-3 border rounded-xl text-sm text-stone-900
