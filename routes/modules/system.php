@@ -63,6 +63,9 @@ Route::prefix('admin')->group(function () {
                 Route::get('average-ticket', 'averageTicket');
             });
 
+            // Análisis de ventas por día de la semana: solo desde la página de Estadísticas.
+            Route::get('sales-by-weekday', [StatisticsController::class, 'salesByWeekday'])->middleware('permission:viewStatistics');
+
             // Clientes con más adeudo (retail y venta por peso): exige viewStatistics, y el tipo de negocio
             // se valida en el controlador.
             Route::middleware('permission:viewStatistics')->group(function () {

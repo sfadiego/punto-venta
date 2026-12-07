@@ -17,6 +17,7 @@ import { TenantFeatureSpotlightsSection } from "@/components/SuperAdmin/Tenants/
 import { TenantRolePermissionsSection } from "@/components/SuperAdmin/Tenants/TenantRolePermissionsSection/TenantRolePermissionsSection";
 import { TenantBranchesSection } from "@/components/SuperAdmin/Tenants/TenantBranchesSection/TenantBranchesSection";
 import { TenantActivitySection } from "@/components/SuperAdmin/Tenants/Activity/TenantActivitySection";
+import { TenantSalesAnalysisSection } from "@/components/SuperAdmin/Tenants/TenantSalesAnalysisSection/TenantSalesAnalysisSection";
 import { TenantInactiveSummary } from "@/components/SuperAdmin/Tenants/Sections/TenantInactiveSummary";
 import { TenantFormHeader } from "./partials/TenantFormHeader";
 import { TenantFormNav } from "./partials/TenantFormNav";
@@ -170,6 +171,15 @@ export default function TenantFormPage() {
                         {isEdit && tenantId && (
                             <div id="actividad">
                                 <TenantActivitySection tenantId={tenantId} lastActivityAt={tenantDetail?.last_activity_at} />
+                            </div>
+                        )}
+
+                        {isEdit && tenantId && (
+                            <div id="analisis-ventas">
+                                <TenantSalesAnalysisSection
+                                    tenantId={tenantId}
+                                    multiBranchEnabled={tenantDetail?.multi_branch_enabled ?? false}
+                                />
                             </div>
                         )}
 

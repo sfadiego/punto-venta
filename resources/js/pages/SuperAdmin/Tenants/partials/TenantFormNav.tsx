@@ -1,4 +1,4 @@
-import { Activity, AlertTriangle, Building2, CreditCard, Palette, Printer, ShieldCheck, Sparkles, Store, Truck, UserPlus, Users } from "lucide-react";
+import { Activity, AlertTriangle, Building2, ChartColumn, CreditCard, Palette, Printer, ShieldCheck, Sparkles, Store, Truck, UserPlus, Users } from "lucide-react";
 
 const BASE_SECTIONS = [
     { id: "negocio", label: "Negocio", icon: <Building2 size={18} /> },
@@ -18,6 +18,7 @@ const EDIT_SECTIONS = [
     { id: "sucursales", label: "Sucursales", icon: <Store size={18} /> },
     { id: "roles-permisos", label: "Roles y permisos", icon: <ShieldCheck size={18} /> },
     { id: "actividad", label: "Actividad", icon: <Activity size={18} /> },
+    { id: "analisis-ventas", label: "Análisis de ventas", icon: <ChartColumn size={18} /> },
     { id: "novedades", label: "Novedades", icon: <Sparkles size={18} /> },
 ];
 

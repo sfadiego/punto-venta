@@ -3,10 +3,13 @@
 namespace App\Http\Controllers\Admin;
 
 use App\Core\Export\CsvExport;
+use App\Enums\RoleEnum;
 use App\Http\Controllers\Controller;
+use App\Http\Requests\SalesByWeekdayRequest;
 use App\Models\OrderModel;
 use App\Models\OrderProductModel;
 use App\Services\DebtorsExportService;
+use App\Services\SalesByWeekdayService;
 use App\Services\TopDebtorsService;
 use Carbon\Carbon;
 use Illuminate\Http\JsonResponse;
@@ -70,6 +73,32 @@ class StatisticsController extends Controller
         }
 
         return Response::success(OrderModel::averageTicket($start, $end, $sistemaId, $branchId));
+    }
+
+    /** Promedio de ventas por día de la semana (solo días con movimiento) y cuál vende menos. */
+    public function salesByWeekday(SalesByWeekdayRequest $request, SalesByWeekdayService $service): JsonResponse
+    {
+        $user = auth()->user();
+        $branchId = $request->integer('branch_id') ?: null;
+        $multiBranch = (bool) $user->tenant->multi_branch_enabled;
+
+        if ($branchId && (! $multiBranch || ! $user->canAccessBranch($branchId))) {
+            return Response::unauthorized();
+        }
+
+        // null = todo el negocio (Admin, incluye desactivadas y ventas sin sucursal); no Admin, solo las suyas.
+        $branchIds = match (true) {
+            $branchId !== null => [$branchId],
+            $multiBranch && $user->rol_id !== RoleEnum::ADMIN->value => $user->authorizedBranchIds(),
+            default => null,
+        };
+
+        return Response::success($service->analyze(
+            $user->tenant_id,
+            Carbon::parse($request->validated('from')),
+            Carbon::parse($request->validated('to')),
+            $branchIds,
+        ));
     }
 
     /**
